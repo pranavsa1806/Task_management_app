@@ -9,6 +9,27 @@ function App() {
     const [activePage, setActivePage] = useState("Dashboard");
     const username = "Pranav";
 
+    const [tasks, setTasks] = useState([
+        {
+            id: 1,
+            title: "Learn React",
+            status: "In Progress",
+            priority: "High"
+        },
+        {
+            id: 2,
+            title: "Build Task Manager",
+            status: "Pending",
+            priority: "Medium"
+        },
+        {
+            id: 3,
+            title: "Learn JavaScript",
+            status: "Completed",
+            priority: "Low"
+        }
+    ]);
+
     const totalTasks = 12;
     const inProgress = 8;
     const completed = 7;
@@ -21,41 +42,59 @@ function App() {
             <div className="main-layout">
 
                 <Sidebar
-    activePage={activePage}
-    setActivePage={setActivePage}
-/>
+                    activePage={activePage}
+                    setActivePage={setActivePage}
+                />
 
-                {activePage === "Dashboard" && (
-    <>
-        <h1>Welcome, {username}</h1>
-        <p>Here's an overview of your tasks.</p>
+                <main className="dashboard">
 
-        <div className="summary-container">
-            <div className="summary-card">
-                <h2>{totalTasks}</h2>
-                <p>Total Tasks</p>
-            </div>
+                    {activePage === "Dashboard" && (
+                        <>
+                            <h1>Welcome, {username}</h1>
+                            <p>Here's an overview of your tasks.</p>
 
-            <div className="summary-card">
-                <h2>{inProgress}</h2>
-                <p>In Progress</p>
-            </div>
+                            <div className="summary-container">
+                                <div className="summary-card">
+                                    <h2>{totalTasks}</h2>
+                                    <p>Total Tasks</p>
+                                </div>
 
-            <div className="summary-card">
-                <h2>{completed}</h2>
-                <p>Completed</p>
-            </div>
-        </div>
-    </>
-)}
+                                <div className="summary-card">
+                                    <h2>{inProgress}</h2>
+                                    <p>In Progress</p>
+                                </div>
 
-{activePage === "My Tasks" && (
-    <h1>My Tasks</h1>
-)}
+                                <div className="summary-card">
+                                    <h2>{completed}</h2>
+                                    <p>Completed</p>
+                                </div>
+                            </div>
+                        </>
+                    )}
 
-{activePage === "Completed" && (
-    <h1>Completed Tasks</h1>
-)}
+                    {activePage === "My Tasks" && (
+                        <div>
+                            <h1>My Tasks</h1>
+
+                            <div className="task-container">
+
+                                {tasks.map((task) => (
+                                    <div className="task-card" key={task.id}>
+                                        <h3>{task.title}</h3>
+                                        <p>Status: {task.status}</p>
+                                        <p>Priority: {task.priority}</p>
+                                    </div>
+                                ))}
+
+                            </div>
+                        </div>
+                    )}
+
+                    {activePage === "Completed" && (
+                        <h1>Completed Tasks</h1>
+                    )}
+
+                </main>
 
             </div>
 
