@@ -29,11 +29,15 @@ function App() {
             priority: "Low"
         }
     ]);
+const totalTasks = tasks.length;
 
-    const totalTasks = 12;
-    const inProgress = 8;
-    const completed = 7;
+const inProgress = tasks.filter(
+    (task) => task.status === "In Progress"
+).length;
 
+const completed = tasks.filter(
+    (task) => task.status === "Completed"
+).length;
     return (
         <div className="app-container">
 
