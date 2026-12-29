@@ -2,10 +2,10 @@
 
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
-import AddTask from './components/AddTask';
+import { useState, useEffect } from 'react';
+
 import './App.css';
-import { useState } from 'react';
-import EditTask from './components/EditTask';
+import TaskForm from './components/TaskForm';
 
 function App() {
 
@@ -16,46 +16,50 @@ function App() {
 
     const username = "Pranav";
 
-    const [tasks, setTasks] = useState([
-        {
-            id: 1,
-            title: "Learn React",
-            status: "In Progress",
-            priority: "High"
-        },
-        {
-            id: 2,
-            title: "Build Task Manager",
-            status: "Pending",
-            priority: "Medium"
-        },
-        {
-            id: 3,
-            title: "Learn JavaScript",
-            status: "Completed",
-            priority: "Low"
-        }
-    ]);
+const [tasks, setTasks] = useState(() => {
+    const savedTasks = localStorage.getItem("tasks");
 
-    // Function to receive and add a new task
-    function handleAddTask(newTask) {
-        setTasks((prevTasks) => [...prevTasks, newTask]);
+    if (savedTasks) {
+        return JSON.parse(savedTasks);
     }
-    function handleDeleteTask(taskId) {
+
+    return [
+        { id: 1, title: "Learn React", status: "In Progress", priority: "High" },
+        { id: 2, title: "Build Task Manager", status: "Pending", priority: "Medium" },
+        { id: 3, title: "Learn JavaScript", status: "Completed", priority: "Low" }
+    ];
+});
+
+useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}, [tasks]);
+
+    
+    function handleSaveTask(taskData) {
+    setTasks((prevTasks) => {
+        const taskExists = prevTasks.some(
+            (task) => task.id === taskData.id
+        );
+
+        if (taskExists) {
+            return prevTasks.map((task) =>
+                task.id === taskData.id ? taskData : task
+            );
+        }
+
+        return [...prevTasks, taskData];
+    });
+
+    
+
+    setShowForm(false);
+    setEditingTask(null);
+}
+function handleDeleteTask(taskId) {
     setTasks((prevTasks) =>
         prevTasks.filter((task) => task.id !== taskId)
     );
 }
-function handleUpdateTask(updatedTask) {
-    setTasks((prevTasks) =>
-        prevTasks.map((task) =>
-            task.id === updatedTask.id ? updatedTask : task
-        )
-    );
-
-    setEditingTask(null);
-}
-
     // Dashboard summary calculations
     const totalTasks = tasks.length;
 
@@ -81,19 +85,12 @@ function handleUpdateTask(updatedTask) {
 
                 <main className="dashboard">
 
-                    {/* Add Task Form */}
-                    {showForm && (
-                        <AddTask
-                            setShowForm={setShowForm}
-                            onAddTask={handleAddTask}
-                        />
-                    )}
-
-                    {/* Edit Task Form */}
-{editingTask && (
-    <EditTask
+                  
+                    {(showForm || editingTask) && (
+    <TaskForm
         task={editingTask}
-        onUpdateTask={handleUpdateTask}
+        onSaveTask={handleSaveTask}
+        setShowForm={setShowForm}
         setEditingTask={setEditingTask}
     />
 )}
@@ -105,11 +102,12 @@ function handleUpdateTask(updatedTask) {
 
                             <p>Here's an overview of your tasks.</p>
 
-                            <button
-                                onClick={() => setShowForm(true)}
-                            >
-                                + Add Task
-                            </button>
+                           <button onClick={() => {
+    setEditingTask(null);
+    setShowForm(true);
+}}>
+    Add Task
+</button>
 
                             <div className="summary-container">
 
@@ -176,9 +174,12 @@ function handleUpdateTask(updatedTask) {
                     <p>Status: {task.status}</p>
                     <p>Priority: {task.priority}</p>
 
-                    <button onClick={() => setEditingTask(task)}>
-                        Edit
-                    </button>
+                    <button onClick={() => {
+    setEditingTask(task);
+    setShowForm(true);
+}}>
+    Edit
+</button>
 
                     <button onClick={() => handleDeleteTask(task.id)}>
                         Delete

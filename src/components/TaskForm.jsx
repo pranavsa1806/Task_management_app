@@ -1,42 +1,45 @@
+
 import { useState } from 'react';
 
-function EditTask({ task, onUpdateTask, setEditingTask }) {
+function TaskForm({ task, onSaveTask, setShowForm, setEditingTask }) {
 
-    const [title, setTitle] = useState(task.title);
-    const [priority, setPriority] = useState(task.priority);
-    const [status, setStatus] = useState(task.status);
+    const [title, setTitle] = useState(task ? task.title : "");
+    const [priority, setPriority] = useState(task ? task.priority : "Medium");
+    const [status, setStatus] = useState(task ? task.status : "Pending");
+
     function handleSubmit(event) {
-    event.preventDefault();
+        event.preventDefault();
 
-    const updatedTask = {
-        id: task.id,
-        title,
-        priority,
-        status
-    };
+        const taskData = {
+            id: task ? task.id : Date.now(),
+            title,
+            priority,
+            status
+        };
 
-    onUpdateTask(updatedTask);
-}
+        onSaveTask(taskData);
+
+        setShowForm(false);
+        setEditingTask(null);
+    }
+
+    function handleClose() {
+        setShowForm(false);
+        setEditingTask(null);
+    }
 
     return (
         <div className="add-task-form">
-            <h2>Edit Task</h2>
+            <h2>{task ? "Edit Task" : "Add New Task"}</h2>
 
             <form onSubmit={handleSubmit}>
-
-                <button type="submit">Save Changes</button>
-
-<button
-    type="button"
-    onClick={() => setEditingTask(null)}
->
-    Cancel
-</button>
                 <div>
                     <label>Task Title</label>
                     <input
                         type="text"
+                        placeholder="Enter task title"
                         value={title}
+                        required
                         onChange={(event) => setTitle(event.target.value)}
                     />
                 </div>
@@ -64,9 +67,17 @@ function EditTask({ task, onUpdateTask, setEditingTask }) {
                         <option>Completed</option>
                     </select>
                 </div>
+
+                <button type="submit">
+                    {task ? "Save Changes" : "Add Task"}
+                </button>
+
+                <button type="button" onClick={handleClose}>
+                    {task ? "Cancel" : "Close"}
+                </button>
             </form>
         </div>
     );
 }
 
-export default EditTask;
+export default TaskForm;
