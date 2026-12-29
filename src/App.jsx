@@ -4,11 +4,13 @@ import Sidebar from './components/Sidebar';
 import AddTask from './components/AddTask';
 import './App.css';
 import { useState } from 'react';
+import EditTask from './components/EditTask';
 
 function App() {
 
     const [activePage, setActivePage] = useState("Dashboard");
     const [showForm, setShowForm] = useState(false);
+    const [editingTask, setEditingTask] = useState(null);
 
     const username = "Pranav";
 
@@ -41,6 +43,15 @@ function App() {
     setTasks((prevTasks) =>
         prevTasks.filter((task) => task.id !== taskId)
     );
+}
+function handleUpdateTask(updatedTask) {
+    setTasks((prevTasks) =>
+        prevTasks.map((task) =>
+            task.id === updatedTask.id ? updatedTask : task
+        )
+    );
+
+    setEditingTask(null);
 }
 
     // Dashboard summary calculations
@@ -125,7 +136,9 @@ function App() {
                                         <h3>{task.title}</h3>
                                         <p>Status: {task.status}</p>
                                         <p>Priority: {task.priority}</p>
-
+                                        <button onClick={() => setEditingTask(task)}>
+    Edit
+</button>
                                         <button onClick={() => handleDeleteTask(task.id)}>
     Delete
 </button>
