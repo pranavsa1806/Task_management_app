@@ -1,4 +1,5 @@
 
+
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import AddTask from './components/AddTask';
@@ -157,28 +158,37 @@ function handleUpdateTask(updatedTask) {
 
                             <div className="task-container">
 
-                                {tasks
-    .filter((task) =>
+    {tasks.filter((task) =>
         filterStatus === "All" || task.status === filterStatus
-    )
-    .map((task) => (
-                                    <div
-                                        className="task-card"
-                                        key={task.id}
-                                    >
-                                        <h3>{task.title}</h3>
-                                        <p>Status: {task.status}</p>
-                                        <p>Priority: {task.priority}</p>
-                                        <button onClick={() => setEditingTask(task)}>
-    Edit
-</button>
-                                        <button onClick={() => handleDeleteTask(task.id)}>
-    Delete
-</button>
-                                    </div>
-                                ))}
+    ).length === 0 ? (
 
-                            </div>
+        <p>No tasks found.</p>
+
+    ) : (
+
+        tasks
+            .filter((task) =>
+                filterStatus === "All" || task.status === filterStatus
+            )
+            .map((task) => (
+                <div className="task-card" key={task.id}>
+                    <h3>{task.title}</h3>
+                    <p>Status: {task.status}</p>
+                    <p>Priority: {task.priority}</p>
+
+                    <button onClick={() => setEditingTask(task)}>
+                        Edit
+                    </button>
+
+                    <button onClick={() => handleDeleteTask(task.id)}>
+                        Delete
+                    </button>
+                </div>
+            ))
+
+    )}
+
+</div>
                         </div>
                     )}
 
