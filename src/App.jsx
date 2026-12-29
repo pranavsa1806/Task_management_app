@@ -11,6 +11,9 @@ function App() {
     const [activePage, setActivePage] = useState("Dashboard");
     const [showForm, setShowForm] = useState(false);
     const username = "Pranav";
+    function handleAddTask(newTask) {
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+}
 
     const [tasks, setTasks] = useState([
         {
@@ -54,9 +57,12 @@ const completed = tasks.filter(
                 />
 
                 <main className="dashboard">
-                  <button onClick={() => setShowForm(true)}>
-    + Add Task
-</button>
+             {showForm && (
+    <AddTask
+        setShowForm={setShowForm}
+        onAddTask={handleAddTask}
+    />
+)}
 {showForm && <AddTask setShowForm={setShowForm} />}
 
                     {activePage === "Dashboard" && (

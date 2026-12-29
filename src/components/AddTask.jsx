@@ -10,11 +10,14 @@ function handleSubmit(event) {
     event.preventDefault();
 
     const newTask = {
-    id: Date.now(),
-    title,
-    priority,
-    status
-};
+        id: Date.now(),
+        title,
+        priority,
+        status
+    };
+
+    onAddTask(newTask);
+    setShowForm(false);
 }
         return (
             
