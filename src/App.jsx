@@ -11,6 +11,7 @@ function App() {
     const [activePage, setActivePage] = useState("Dashboard");
     const [showForm, setShowForm] = useState(false);
     const [editingTask, setEditingTask] = useState(null);
+    const [filterStatus, setFilterStatus] = useState("All");
 
     const username = "Pranav";
 
@@ -87,6 +88,15 @@ function handleUpdateTask(updatedTask) {
                         />
                     )}
 
+                    {/* Edit Task Form */}
+{editingTask && (
+    <EditTask
+        task={editingTask}
+        onUpdateTask={handleUpdateTask}
+        setEditingTask={setEditingTask}
+    />
+)}
+
                     {/* Dashboard */}
                     {activePage === "Dashboard" && (
                         <>
@@ -125,10 +135,33 @@ function handleUpdateTask(updatedTask) {
                     {activePage === "My Tasks" && (
                         <div>
                             <h1>My Tasks</h1>
+                            <div className="filter-buttons">
+
+    <button onClick={() => setFilterStatus("All")}>
+        All
+    </button>
+
+    <button onClick={() => setFilterStatus("Pending")}>
+        Pending
+    </button>
+
+    <button onClick={() => setFilterStatus("In Progress")}>
+        In Progress
+    </button>
+
+    <button onClick={() => setFilterStatus("Completed")}>
+        Completed
+    </button>
+
+</div>
 
                             <div className="task-container">
 
-                                {tasks.map((task) => (
+                                {tasks
+    .filter((task) =>
+        filterStatus === "All" || task.status === filterStatus
+    )
+    .map((task) => (
                                     <div
                                         className="task-card"
                                         key={task.id}
@@ -150,9 +183,26 @@ function handleUpdateTask(updatedTask) {
                     )}
 
                     {/* Completed */}
-                    {activePage === "Completed" && (
-                        <h1>Completed Tasks</h1>
-                    )}
+                   {/* Completed */}
+{activePage === "Completed" && (
+    <div>
+        <h1>Completed Tasks</h1>
+
+        <div className="task-container">
+
+            {tasks
+                .filter((task) => task.status === "Completed")
+                .map((task) => (
+                    <div className="task-card" key={task.id}>
+                        <h3>{task.title}</h3>
+                        <p>Status: {task.status}</p>
+                        <p>Priority: {task.priority}</p>
+                    </div>
+                ))}
+
+        </div>
+    </div>
+)}
 
                 </main>
 
