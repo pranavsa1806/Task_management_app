@@ -1,10 +1,21 @@
 import { useState } from 'react';
 
-function AddTask({ setShowForm }) {
+function AddTask({ setShowForm, onAddTask }) {
 
     const [title, setTitle] = useState("");
 const [priority, setPriority] = useState("Medium");
 const [status, setStatus] = useState("Pending");
+
+function handleSubmit(event) {
+    event.preventDefault();
+
+    const newTask = {
+    id: Date.now(),
+    title,
+    priority,
+    status
+};
+}
         return (
             
         <div className="add-task-form">
