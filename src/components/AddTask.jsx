@@ -24,13 +24,14 @@ function handleSubmit(event) {
         <div className="add-task-form">
             <h2>Add New Task</h2>
 
-            <form>
+            <form onSubmit={handleSubmit}>
                 <div>
                     <label>Task Title</label>
-                    <input
+          <input
     type="text"
     placeholder="Enter task title"
     value={title}
+    required
     onChange={(event) => setTitle(event.target.value)}
 />
                 </div>
@@ -60,7 +61,10 @@ function handleSubmit(event) {
                 </div>
 
                 <button type="submit">Add Task</button>
-                <button onClick={() => setShowForm(false)}>
+                <button
+    type="button"
+    onClick={() => setShowForm(false)}
+>
     Close
 </button>
             </form>
